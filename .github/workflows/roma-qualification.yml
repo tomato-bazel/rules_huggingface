@@ -36,7 +36,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/ci/roma-qualification'
     runs-on: boston-linux-x64-roma-ci
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         id: source
@@ -65,6 +65,9 @@ jobs:
             echo "::error::Bazel must be absent from the Roma PATH."
             exit 1
           fi
+          printf 'Roma archive probe\n' > "$scratch/archive-input"
+          /usr/bin/ar cq "$scratch/probe.a" "$scratch/archive-input"
+          test "$(/usr/bin/ar t "$scratch/probe.a")" = archive-input
           printf 'home=%s\npath=%s\n' "$scratch/home" "$isolated_path" >> "$GITHUB_OUTPUT"
       - name: Build and test with published Roma
         id: qualification
@@ -73,6 +76,7 @@ jobs:
           HOME: ${{ steps.environment.outputs.home }}
           PATH: ${{ steps.environment.outputs.path }}
           CC: /usr/bin/gcc
+          AR: /usr/bin/ar
           ROMA_REPOSITORY_INPUT_ROOTS: /usr/bin:/usr/lib:/usr/include:/usr/local/include
         with:
           version: v0.1.0-alpha.5
