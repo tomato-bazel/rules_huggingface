@@ -4,6 +4,12 @@ All notable changes to rules_huggingface. The format is loosely
 [Keep a Changelog](https://keepachangelog.com/) — version headers
 mirror the published bazel-registry entries.
 
+## 0.0.4 — drop the rules_openapi override
+
+- Removed the development `local_path_override` of rules_openapi, so this
+  repository builds against the version it declares. Consumers see no change:
+  Bazel ignores overrides outside the root module.
+
 ## 0.0.3 — build-time hermetic dataset fetch
 
 - **`hf_dataset_repository`** repository rule + a `huggingface` bzlmod

@@ -66,8 +66,9 @@ def _rlocationpath(file, ctx):
     return ctx.workspace_name + "/" + sp
 
 def _emit_launcher(ctx, template, extra_subs):
-    """Expand a runner template into an executable launcher that has
-    the hermetic `hf` binary + the bash runfiles lib in its runfiles.
+    """Expand a runner template into an executable launcher.
+
+    Its runfiles hold the hermetic `hf` binary and the bash runfiles lib.
     """
     hf = ctx.toolchains[_HF_TOOLCHAIN_TYPE].hfinfo
     launcher = ctx.actions.declare_file(ctx.label.name + "_launcher.sh")
