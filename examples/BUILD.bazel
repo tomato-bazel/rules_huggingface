@@ -18,30 +18,30 @@ hf_model(
 # → emits :demo_model.push
 hf_upload(
     name = "demo_model",
-    repo = "fastverk/demo-model",
     local_dir = "outputs/demo",
     private = True,
+    repo = "fastverk/demo-model",
 )
 
 # → emits :demo_repo.create
 hf_repo(
     name = "demo_repo",
-    repo = "fastverk/demo-model",
     private = True,
+    repo = "fastverk/demo-model",
 )
 
 # → emits :demo_fetch.download
 hf_download(
     name = "demo_fetch",
-    repo = "Qwen/Qwen2.5-1.5B-Instruct",
-    local_dir = "outputs/qwen",
     files = ["config.json"],
+    local_dir = "outputs/qwen",
+    repo = "Qwen/Qwen2.5-1.5B-Instruct",
 )
 
 # → emits :demo_endpoint.deploy/.pause/.resume/.scale_to_zero/.delete/.describe/.list
 hf_inference_endpoint(
     name = "demo_endpoint",
-    namespace = "fastverk",
-    endpoint_name = "agora-parser",
     config = "endpoint_config.json",
+    endpoint_name = "agora-parser",
+    namespace = "fastverk",
 )

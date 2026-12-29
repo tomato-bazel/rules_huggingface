@@ -1,3 +1,6 @@
+common --registry=https://registry.tbzl.dev/
+common --registry=https://bcr.bazel.build/
+
 # Premium tier first so private siblings (e.g. rules_openapi for the
 # Phase 2 control-plane codegen) resolve before falling through to the
 # public fastverk registry and BCR.
@@ -5,3 +8,8 @@
 # The hermetic `hf` pip hub is an isolated extension usage so a
 # consumer's own pip universe can't collide with ours.
 common --experimental_isolated_extension_usages
+
+# Docs need protoc. Take the released binary instead of compiling it for minutes.
+build --@@protobuf+//bazel/toolchains:prefer_prebuilt_protoc=true
+
+test --test_output=errors

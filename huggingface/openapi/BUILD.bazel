@@ -30,7 +30,6 @@ genrule(
 # tokio/reqwest instance.
 openapi_rust_client(
     name = "inference_endpoints_client",
-    spec = ":inference_endpoints_v30",
     bytes = "@hf_crates//:bytes",
     chrono = "@hf_crates//:chrono",
     progenitor_client = "@hf_crates//:progenitor-client",
@@ -38,6 +37,7 @@ openapi_rust_client(
     reqwest = "@hf_crates//:reqwest",
     serde = "@hf_crates//:serde",
     serde_json = "@hf_crates//:serde_json",
+    spec = ":inference_endpoints_v30",
     uuid = "@hf_crates//:uuid",
 )
 
